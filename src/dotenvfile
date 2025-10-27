@@ -1,0 +1,10 @@
+# Django environment variables
+
+# SECRET_KEY — required for cryptographic signing
+SECRET_KEY=z-g1pd*qjvbb31q!=(!5zgu+*ri66e()dpgg(0lg6dkwa4bkhf
+
+# For local dev, you can safely use localhost
+WEB_DOMAIN=127.0.0.1
+
+# Enable debug mode locally (overrides DEBUG=False in code)
+DEBUG=True
