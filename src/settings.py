@@ -15,9 +15,10 @@ environ.Env.read_env()
 SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = env.bool('DEBUG', default=True)
 
-ALLOWED_HOSTS = [env('WEB_DOMAIN')]
+# Allow hosts from env or default to localhost for development
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[env('WEB_DOMAIN', default='127.0.0.1'), 'localhost'])
 
 # Application definition
 
@@ -32,10 +33,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'phonenumber_field',
     'crispy_forms',
+    'crispy_bootstrap4',
     'formtools'
 ]
 
-CRISPY_TEMPLATE_PACK = 'bootstrap4'
+CRISPY_ALLOWED_TEMPLATE_PACKS = ["bootstrap4"]
+CRISPY_TEMPLATE_PACK = "bootstrap4"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -121,8 +124,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
-# STATICFILES_DIRS = [BASE_DIR, 'static']
-STATIC_ROOT = Path.joinpath(BASE_DIR, 'static')
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = Path.joinpath(BASE_DIR, 'media')
@@ -138,8 +141,9 @@ MESSAGE_TAGS = {
 
 LOGOUT_REDIRECT_URL = 'login'
 
-SECURE_SSL_REDIRECT = True
+# Enable security settings only when not in DEBUG
+SECURE_SSL_REDIRECT = not DEBUG
 
-SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = not DEBUG
 
-CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = not DEBUG
